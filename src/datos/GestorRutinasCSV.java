@@ -1,11 +1,16 @@
 package datos;
 
 import java.io.*;
+/**
+ * Guarda y recupera las rutinas en rutinas.csv.
+ * Cada rutina se identifica mediante la matrícula del usuario.
+ */
 
 public class GestorRutinasCSV {
     private final String RUTA_ARCHIVO = "rutinas.csv";
     private final String DELIMITADOR = ";";
 
+    // Añade una rutina al CSV y reemplaza los saltos de línea por @@.
     public void guardarRutina(String matricula, String rutinaCompleta) {
         // Reemplazamos saltos de línea para que todo quepa
         String rutinaParaCSV = rutinaCompleta.replace("\n", "@@");
@@ -14,23 +19,32 @@ public class GestorRutinasCSV {
             escritor.write(matricula + DELIMITADOR + rutinaParaCSV);
             escritor.newLine();
         } catch (IOException e) {
-            System.out.println("Error al guardar la rutina: " + e.getMessage());
+            throw new IllegalStateException("No se pudo guardar la rutina.", e);
         }
     }
 
+    // Recupera la primera rutina de la matrícula indicada.
+   // Restaura los saltos de línea y devuelve null si no encuentra una rutina.
     public String leerRutina(String matricula) {
-        try (BufferedReader lector = new BufferedReader(new FileReader(RUTA_ARCHIVO))) {
+        try (BufferedReader lector =
+                     new BufferedReader(new FileReader(RUTA_ARCHIVO))) {
+
             String linea;
+
             while ((linea = lector.readLine()) != null) {
-                String[] datos = linea.split(DELIMITADOR);
-                if (datos[0].equals(matricula)) {
-                    // Restauramos los saltos de línea para que se vea bien en consola
+                String[] datos = linea.split(DELIMITADOR, 2);
+
+                if (datos.length == 2 && datos[0].equals(matricula)) {
                     return datos[1].replace("@@", "\n");
                 }
             }
+
+        } catch (FileNotFoundException e) {
+            return null;
         } catch (IOException e) {
-            // Si el archivo no existe, retornamos null
+            throw new IllegalStateException("No se pudo leer la rutina.", e);
         }
+
         return null;
     }
 }

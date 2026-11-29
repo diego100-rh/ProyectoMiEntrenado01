@@ -1,7 +1,6 @@
 package controlador;
 import datos.GestorUsuariosCSV;
 import modelo.Usuario;
-import vista.VistaMenuGym;
 import vista.VistaRegistro;
 import javax.swing.JOptionPane;
 import java.util.List;
@@ -16,7 +15,7 @@ public class RegistroControlador {
         this.vista = vista;
         this.gestorCSV = new GestorUsuariosCSV();
     }
-    public void procesarRegistro(String nombre, String matricula, String password,
+    public boolean procesarRegistro(String nombre, String matricula, String password,
                                  String edadStr, String alturaStr, String pesoStr, String sexo) {
         try {
             // 1. Transformar los textos a números (porque el JTextField solo entrega Strings)
@@ -34,20 +33,10 @@ public class RegistroControlador {
             // 3. ¡Guardar en base de datos (CSV)!
             gestorCSV.guardarUsuario(nuevoUsuario);
 
-            JOptionPane.showMessageDialog(vista, "¡Registro exitoso! Bienvenido a Campus-Fit.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-            vista.dispose(); // Cierra la ventana de registro
-
-            // Aquí podemos llamar al controlador de Login o abrir directamente la VistaLogin
-            VistaMenuGym menuGym = new VistaMenuGym();
-            //nota (OPCIONAL PERO RECOMENDADO) Le "inyectamos" el usuario recién creado al menú
-// para que el menú sepa de quién cargar el progreso más adelante.
-// menu.setUsuarioActual(nuevoUsuario);
-
-            menuGym.mostrarVentanaGym();
+            return true;
 
         } catch (NumberFormatException ex) {
-            // Este catch es un escudo extra: si el usuario escribe "veinte" en lugar de "20" en la edad
-            JOptionPane.showMessageDialog(vista, "Error: La edad, altura y peso deben ser números válidos.", "Error de formato", JOptionPane.ERROR_MESSAGE);
+            return false;
         }
     }
 }
