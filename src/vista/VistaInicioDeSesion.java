@@ -53,6 +53,7 @@ public class VistaInicioDeSesion extends JFrame {
         // Permite iniciar sesión al presionar Enter.
         getRootPane().setDefaultButton(btnconfirmar);
         setVisible(true);
+        add(btnconfirmar);
     }
 
     // Recoge las credenciales y solicita su validación al controlador.
