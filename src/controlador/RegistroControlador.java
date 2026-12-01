@@ -2,8 +2,7 @@ package controlador;
 import datos.GestorUsuariosCSV;
 import modelo.Usuario;
 import vista.VistaRegistro;
-import javax.swing.JOptionPane;
-import java.util.List;
+
 
 public class RegistroControlador {
     private VistaRegistro vista;
