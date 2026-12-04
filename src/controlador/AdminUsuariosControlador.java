@@ -1,11 +1,13 @@
 package controlador;
 
+import datos.GestorRutinasCSV;
 import datos.GestorUsuariosCSV;
 import modelo.Usuario;
 import java.util.List;
 
 public class AdminUsuariosControlador {
     private GestorUsuariosCSV gestorCSV;
+    private GestorRutinasCSV gestorRun;
 
     public AdminUsuariosControlador(){
         this.gestorCSV = new GestorUsuariosCSV();
@@ -32,6 +34,8 @@ public class AdminUsuariosControlador {
         
         if (encontrado) {
             gestorCSV.guardarListaCompletaCSV(usuarios);
+            //aqui rutina + usuario matricula
+
             return true;
         }
         return false;
