@@ -34,23 +34,16 @@ public class AdminUsuariosControlador {
         
         if (encontrado) {
             gestorCSV.guardarListaCompletaCSV(usuarios);
-            //aqui rutina + usuario matricula
+            //aqui rutina + usuario matriculag
 
             return true;
         }
         return false;
-    }
-    // --- BUSCAR/REVISAR ---
-    // Busca un usuario especifico por su matrícula para revisar sus detalles
-    public Usuario buscarUsuario(String matricula) {
-        List<Usuario> usuarios = gestorCSV.leerUsuarios();
 
-        for (Usuario u : usuarios) {
-            if (u.getMatricula().equals(matricula)) {
-                return u;
-            }
-        }
-
-        return null;
     }
+
+//    public boolean elimnarRutina(String){
+//
+//    }
+
 }
