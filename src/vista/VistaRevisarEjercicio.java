@@ -1,16 +1,24 @@
 package vista;
 
+import controlador.AdminUsuariosControlador;
 import javax.swing.*;
 import java.awt.*;
+import java.io.*;
+import java.util.List;
+
 
 public class VistaRevisarEjercicio extends JFrame {
-
+    private final AdminUsuariosControlador controlador;
     private JTextArea areaEjercicios;
     private JButton btnCargarEjercicios;
     private JButton btnEliminarPorMatricula;
     private JButton btnVolver;
 
+    public VistaRevisarEjercicio() {
+        this.controlador = new AdminUsuariosControlador();
+    }
     public void mostrarVentana() {
+
         setTitle("Menú de Administración - Ejercicios Disponibles");
         setSize(500, 550);
         setResizable(false);
@@ -61,13 +69,18 @@ public class VistaRevisarEjercicio extends JFrame {
     }
 
     public void btnCargarEjerciciosAccion() {
-        // Aquí luego llamarás al controlador para traer las rutinas/ejercicios por usuario
-        // Ejemplo de cómo se verá el molde en pantalla:
-        areaEjercicios.setText(
-                "=== EJERCICIOS REGISTRADOS POR USUARIO ===\n\n"
-                        + "Matrícula: [Pendiente de conexión con Controlador]\n"
-                        + "Ejercicios asignados: ...\n"
-        );
+        List<String> rutinas = controlador.obtenerTodasLasRutinas();
+
+        if (rutinas.isEmpty()) {
+            areaEjercicios.setText("No hay rutinas ni ejercicios registrados en el sistema.");
+            return;
+        }
+
+        StringBuilder sb = new StringBuilder("=== RUTINAS Y EJERCICIOS POR USUARIO ===\n\n");
+        for (String r : rutinas) {
+            sb.append(r).append("\n----------------------------------------\n");
+        }
+        areaEjercicios.setText(sb.toString());
     }
 
     public void btnEliminarPorMatriculaAccion() {
@@ -79,13 +92,16 @@ public class VistaRevisarEjercicio extends JFrame {
         );
 
         if (matricula != null && !matricula.trim().isEmpty()) {
-            // Aquí conectarás después el método del controlador de administración
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Listo para conectar eliminación de ejercicios para matrícula: " + matricula.trim(),
-                    "Esqueleto MVC",
-                    JOptionPane.INFORMATION_MESSAGE
-            );
+            boolean elinacion = controlador.eliminarRutina(matricula.trim());
+
+            if (elinacion) {
+                JOptionPane.showMessageDialog(this, "Rutina y ejercicios eliminados correctamente.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+                btnCargarEjerciciosAccion(); // Refresca el visor automáticamente
+            } else {
+                JOptionPane.showMessageDialog(this, "El usuario con matrícula " + matricula + " no tiene ejercicios registrados.", "Sin registros", JOptionPane.WARNING_MESSAGE);
+            }
+
+
         }
     }
 }
