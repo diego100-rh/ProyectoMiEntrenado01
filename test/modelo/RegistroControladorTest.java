@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class RegistroControladorTest {
 
-    private static final String MATRICULA_TEST = "TEST-REG-999";
+    private static final String MATRICULA_TEST = "25999979090";
     private static final Path RUTA_USUARIOS = Paths.get("usuarios.csv");
 
     private RegistroControlador controlador;
@@ -24,13 +24,13 @@ class RegistroControladorTest {
 
     @BeforeEach
     void prepararEntorno() throws Exception {
-        // Respaldamos usuarios.csv completo antes de cada prueba
+        // Respaldamos usuarios.csv completo antes de cada prueba y lo limpiamos para aislar el test
         if (Files.exists(RUTA_USUARIOS)) {
             respaldoUsuariosOriginal = Files.readString(RUTA_USUARIOS, StandardCharsets.UTF_8);
+            Files.delete(RUTA_USUARIOS);
         } else {
             respaldoUsuariosOriginal = null;
         }
-
 
         // Constructor limpio sin acoplamiento a VistaRegistro
         controlador = new RegistroControlador();

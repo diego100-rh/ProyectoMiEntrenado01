@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class RutinaControladorTest {
 
-    private static final String MATRICULA_TEST = "TEST-RUTINA-999";
+    private static final String MATRICULA_TEST = "12345678910";
     private static final Path RUTA_RUTINAS = Paths.get("rutinas.csv");
 
     private Usuario usuarioPrueba;
@@ -24,7 +24,7 @@ class RutinaControladorTest {
 
     @BeforeEach
     void prepararEntorno() throws Exception {
-        usuarioPrueba = new Usuario("TesterRutina", MATRICULA_TEST, "1234");
+        usuarioPrueba = new Usuario("TesterRutina", MATRICULA_TEST, "12356784");
 
         // Respaldamos el archivo rutinas.csv completo si existe
         if (Files.exists(RUTA_RUTINAS)) {

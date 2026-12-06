@@ -15,8 +15,8 @@ public class TestFisicoTest {
         int resultadoPuntos = testFisico.puntosLagartijas(17, "M");
 
         // 3. Afirmar: Verificamos que los puntos devueltos sean los correctos
-        // (Cambia el '1' por los puntos reales que tu compañero definió para ese rango)
-        assertEquals(1, resultadoPuntos, "El cálculo de puntos para lagartijas falló");
+
+        assertEquals(2, resultadoPuntos, "El cálculo de puntos para lagartijas falló");
     }
 
 }

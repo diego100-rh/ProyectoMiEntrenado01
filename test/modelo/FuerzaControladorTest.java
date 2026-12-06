@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class FuerzaControladorTest {
 
-    private static final String MATRICULA_TEST = "TEST-FUERZA-999";
+    private static final String MATRICULA_TEST = "25999979090";
     private static final Path RUTA_RUTINAS = Paths.get("rutinas.csv");
     private static final Path RUTA_FUERZA = Paths.get("fuerza.json");
 
@@ -27,7 +27,7 @@ class FuerzaControladorTest {
 
     @BeforeEach
     void prepararEntorno() throws Exception {
-        usuarioPrueba = new Usuario("Tester", MATRICULA_TEST, "1234");
+        usuarioPrueba = new Usuario("Tester", MATRICULA_TEST, "1234567911");
 
         // 1. Respaldamos fuerza.json si existe para no contaminar datos reales
         if (Files.exists(RUTA_FUERZA)) {
@@ -79,7 +79,7 @@ class FuerzaControladorTest {
     // --- TEST 2: Usuario sin rutina generada ---
     @Test
     void obtenerEjerciciosAsignados_UsuarioSinRutina_LanzaIllegalStateException() {
-        Usuario sinRutina = new Usuario("Nuevo", "SIN-RUTINA-000", "1234");
+        Usuario sinRutina = new Usuario("Nuevo", "25999979022", "1234567");
         FuerzaControlador controlador = new FuerzaControlador(sinRutina);
 
         assertThrows(IllegalStateException.class, controlador::obtenerEjerciciosAsignados);
