@@ -104,7 +104,7 @@ public class VistaRegistro extends JFrame {
                 JOptionPane.showMessageDialog(VistaRegistro.this, "Por favor, complete todos los campos.", "ADVERTENCIA", JOptionPane.WARNING_MESSAGE);
                 return;
             }
-            RegistroControlador controlador = new RegistroControlador(VistaRegistro.this);
+            RegistroControlador controlador = new RegistroControlador();
 
 // Le enviamos todos los textos que recolectamos arriba
             boolean revicionRegistro = controlador.procesarRegistro(textuser, textmatricula, textpassword, textEdad, textAltura, textPeso, seleccionSexo);

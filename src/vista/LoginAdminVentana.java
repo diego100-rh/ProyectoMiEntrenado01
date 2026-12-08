@@ -35,6 +35,7 @@ public class LoginAdminVentana extends JFrame {
         btnEditarEjercicio = Herramientas.crearBoton("Editar Ejercicios", 150, 320, 200, 40, e -> btnEditarEjercicioAccion());
         btnCerrarSesion = Herramientas.crearBoton("Cerrar Sesión", 150, 380, 200, 40, e -> btnCerrarSesionAccion());
 
+
         add(btnRevisarUsuario);
         add(btnEditarEjercicio);
         add(btnCerrarSesion);

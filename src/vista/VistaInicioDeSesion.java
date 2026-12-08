@@ -30,8 +30,6 @@ public class VistaInicioDeSesion extends JFrame {
         titulo.setBounds(153, 22, 190, 30);
         add(titulo);
 
-
-
         JLabel lblMatricula = new JLabel("Matrícula:");
         lblMatricula.setBounds(150, 200, 200, 20);
         add(lblMatricula);

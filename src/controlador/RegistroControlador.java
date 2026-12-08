@@ -5,13 +5,12 @@ import vista.VistaRegistro;
 
 
 public class RegistroControlador {
-    private VistaRegistro vista;
     private GestorUsuariosCSV gestorCSV;
 
 //conectamos el controlador a la ventana exacta que el usuario está usando,
 // permitiéndonos cerrarla o lanzarle alertas directamente.
-    public RegistroControlador(VistaRegistro vista){
-        this.vista = vista;
+    public RegistroControlador(){
+
         this.gestorCSV = new GestorUsuariosCSV();
     }
     public boolean procesarRegistro(String nombre, String matricula, String password,
