@@ -17,7 +17,7 @@ public class RutinasTest {
         // Usamos assertTrue para confirmar que contiene las partes clave,
         // evitando que la prueba falle por un espacio extra o falta de tilde.
         assertTrue(resultado.contains("Press Banca - 4 series x 8-10 repeticiones"));
-        assertTrue(resultado.contains("(elije un peso donde las últimas repeticiones te cuesten)"));
+        assertTrue(resultado.contains("(elige un peso donde las últimas repeticiones te cuesten)"));
     }
 
     @Test
