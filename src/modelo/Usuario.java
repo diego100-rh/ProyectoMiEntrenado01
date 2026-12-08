@@ -51,6 +51,7 @@ public class Usuario {
         if (matricula == null || matricula.trim().isEmpty()) {
             throw new IllegalArgumentException("La matrícula no puede estar vacía.");
         }
+        String matriculaLimpia = matricula.trim();
         // Valida que sean entre 10 y 12 dígitos numéricos (RUT + Año)
         if (!matricula.matches("^[0-9]{10,12}$")) {
             throw new IllegalArgumentException("La matrícula debe contener solo números (entre 10 y 12 dígitos).");
